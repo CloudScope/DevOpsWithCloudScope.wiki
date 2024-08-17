@@ -130,3 +130,62 @@ Each Entity has a particular position in the code:
 
 ![image](https://github.com/user-attachments/assets/3b0ba6f5-1125-46e2-9eb0-88811a1337fa)
 
+EX-1:
+
+`$ sudo chmod 741 file1`
+
+Let's break down the octal value 741 we have provided:
+
+The first digit, 7, specifies the permissions for the owner of the file. In this case, the owner has read, write, and execute permissions 
+(4+2+1=7).
+
+The second digit, 4, specifies the permissions for the group that the file belongs to. In this case, the group has read permission only (4).
+
+The third digit, 1, specifies the permissions for all other users. In this case, all other users have execute permission only (1).
+
+In summary, after running the command chmod 741 file1, the file file1 will have the following permissions:
+
+The owner of the file will have read, write, and execute permissions.
+
+The group that the file belongs to will have read permission only.
+
+All the other users will have execute permission only.
+
+EX-2:
+
+`$ chmod -R 444 test`
+
+The `-R` option means that the command will be applied recursively to all files and subdirectories within the test directory.
+
+The 444 specifies the permission for all users, including the owner, group, and other users. In this case, all users will have read-only permissions (4 = read).
+
+### Managing Permissions in Symbolic Mode in Linux
+
+In Linux, we can also set permissions in symbolic mode by combining letters and symbols. The symbols denote the action to be made (+ to add permission, - to remove permission, and = to set the permission), while the letters denote the degree of authorization (u for the owner, g for group, o for others, and a for all).
+
+Each access level (read, write, execute) has a symbol:
+
+![image](https://github.com/user-attachments/assets/d861a12a-a058-4b5a-916d-d672d82d8b39)
+
+Each Entity has a Symbol:
+
+![image](https://github.com/user-attachments/assets/4cf1927f-8eaf-4d4e-9be5-ea831206dd7f)
+
+There are operators that are used to manipulate the permissions.
+
+![image](https://github.com/user-attachments/assets/eb579193-a2be-4702-b811-a22810dffaa0)
+
+EX-1:
+
+`$ chmod u+rwx file`
+
+In this specific command, u stands for user which means that the command will modify the permissions for the owner of the file. r, w, and x are shorthand for read, write, and execute, respectively. Therefore, the `u+rwx` part of the command means that the owner of the file will be granted read, write, and execute permissions.
+
+EX-2:
+
+`$ chmod a-rwx file`
+
+In this specific command, `a` stands for all (owner, groups, and others), and `-rwx` stands for removing read, write, and execute permissions from all users, groups, and others. Therefore, the `a-rwx` part of the command means that all users and groups will have their read, write, and execute permissions revoked.
+
+
+
