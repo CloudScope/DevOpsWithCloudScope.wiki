@@ -187,5 +187,31 @@ EX-2:
 
 In this specific command, `a` stands for all (owner, groups, and others), and `-rwx` stands for removing read, write, and execute permissions from all users, groups, and others. Therefore, the `a-rwx` part of the command means that all users and groups will have their read, write, and execute permissions revoked.
 
+### Special Permissions and Access Control Lists
+
+Linux has additional rights and access control lists (ACLs) for more sophisticated control over file and directory access in addition to the fundamental read, write, and execute permissions.
+
+`$ getfacl file`
+
+The user::--- indicates that the file owner (in this case, root) has no permission for reading, writing, or executing the file.
+
+The group::--- indicates that the group members (in this case, myGroup) have no permission for reading, writing, or executing the file
+
+The other::--- line indicates that all the other users who are not the file owner or members of the group have no permission for reading, writing, or executing the file.
+
+`$ setfacl -m u:user1:rwx file`
+
+`setfacl`: This is used set or modify the ACL of a file or directory.
+
+`-m`: This is used to modify an existing ACL entry or add a new one.
+
+`u`:user1: This part specifies the user for which the new ACL entry will be created. In this case, the user is file here for which we will be creating the entry.
+
+`rwx`: This part specifies the permissions that the user user will have on the file. The permissions are read (r), write (w), and execute (x).
+
+`file`: This is the name of the file on which the ACL entry will be applied.
+
+Hence, we can see that from the above command, the user user will be having to read, write, and execute permissions on file.
+
 
 
