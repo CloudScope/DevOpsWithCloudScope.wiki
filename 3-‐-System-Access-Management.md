@@ -187,7 +187,7 @@ EX-2:
 
 In this specific command, `a` stands for all (owner, groups, and others), and `-rwx` stands for removing read, write, and execute permissions from all users, groups, and others. Therefore, the `a-rwx` part of the command means that all users and groups will have their read, write, and execute permissions revoked.
 
-### Special Permissions and Access Control Lists
+# 3. Special Permissions and Access Control Lists
 
 Linux has additional rights and access control lists (ACLs) for more sophisticated control over file and directory access in addition to the fundamental read, write, and execute permissions.
 
@@ -212,6 +212,44 @@ The other::--- line indicates that all the other users who are not the file owne
 `file`: This is the name of the file on which the ACL entry will be applied.
 
 Hence, we can see that from the above command, the user user will be having to read, write, and execute permissions on file.
+
+# 4. The sudo Command
+
+* **Privilege Escalation**: The sudo command allows a permitted user to execute a command as the superuser (root) or another user, as specified by the security policy.
+
+* **The sudoers File**: The /etc/sudoers file defines which users can use sudo and what commands they can execute. This file should be edited using visudo to prevent syntax errors.
+
+* **Least Privilege Principle**: Grant users the minimum level of access required to perform their tasks. Avoid giving unnecessary root privileges.
+
+**Add user as sudo:**
+
+`$ sudo useradd -r -s /usr/sbin/nologin user1`
+
+`$ sudo vi /etc/sudoers`
+
+user1 ALL=(ALL:ALL) ALL
+
+`$ sudo su - user1`
+
+**Add user as sudo without asking password:**
+
+`$ sudo vi /etc/sudoers`
+
+user1 ALL=(ALL) NOPASSWD: ALL
+
+**Add user as sudo without asking password for specific commands:**
+
+`$ sudo vi /etc/sudoers.d/user1`
+
+**Add the following lines in this file:**
+
+user1 ALL=(ALL) NOPASSWD: /bin/cat /var/txt
+
+user1 ALL=(ALL) NOPASSWD: /bin/systemctl restart nginx
+
+user1 ALL=(ALL) NOPASSWD: /bin/systemctl status nginx
+
+
 
 
 
