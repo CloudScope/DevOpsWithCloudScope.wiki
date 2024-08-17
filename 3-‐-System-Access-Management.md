@@ -11,7 +11,7 @@ Create User:
 
 `$ sudo useradd -m user1`
 
-Set user Password`
+Set user Password
 
 `$ sudo passwd user1`
 
