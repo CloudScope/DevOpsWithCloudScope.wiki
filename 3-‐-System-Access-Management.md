@@ -191,6 +191,10 @@ In this specific command, `a` stands for all (owner, groups, and others), and `-
 
 Linux has additional rights and access control lists (ACLs) for more sophisticated control over file and directory access in addition to the fundamental read, write, and execute permissions.
 
+By default getfacl / setfacl not available. We need to install acl in ubuntu.
+
+`$ apt install acl`
+
 `$ getfacl file`
 
 The user::--- indicates that the file owner (in this case, root) has no permission for reading, writing, or executing the file.
