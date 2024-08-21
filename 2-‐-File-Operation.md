@@ -298,3 +298,45 @@ Example:
 
 $ **file file.txt**
 ***
+
+## Soft link:
+
+A soft link (or symbolic link) is a special type of file that contains a reference (path) to another file or directory. It acts as a shortcut or alias.
+
+### Characteristics:
+
+* Different Inode: Soft links have their own inodes and point to the path of the target file. They do not share the inode with the target file.
+
+* File System Independent: Soft links can reference files or directories on different file systems or partitions.
+
+* Broken Links: If the target file is deleted or moved, the soft link becomes a "dangling" link and will no longer work. It simply points to a non-existent location.
+
+* Can Link Directories: soft links can point to directories, which is useful for creating shortcuts to directories.
+
+`$ ln -s target_file soft_link`
+
+` $ ln -s /etc/apache2/sites-available/apach2.conf /etc/apache2/sites-enable/apach2.conf`
+
+## Hard link:
+
+A hard link is an additional directory entry for an existing file. It points directly to the inode (the data structure storing the file's metadata and content) of the original file.
+
+### Characteristics:
+
+* Same Inode: Both the original file and the hard link share the same inode number. This means they are essentially the same file.
+
+* File System Bound: Hard links can only be created within the same file system. You cannot create a hard link to a file on a different file system.
+
+* Indistinguishable: There is no "original" file; both the hard link and the original file are equally valid. Deleting one does not affect the other; only when all hard links to an inode are deleted is the inode and its data removed.
+
+* Cannot Link Directories: Hard links generally cannot be created for directories to prevent looping and complexity in directory structures.
+
+`$ ln existing_file hard_link`
+
+### Summary
+
+**Hard Links**: Share the same inode, cannot span file systems, and cannot link directories. Deleting one link does not delete the file until all links are removed.
+
+**Soft Links**: Have their own inode, can span file systems, and can link directories. They become broken if the target is deleted or moved.
+
+
