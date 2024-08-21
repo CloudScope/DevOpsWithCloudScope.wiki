@@ -299,6 +299,29 @@ Example:
 $ **file file.txt**
 ***
 
+**find - To find a file or directory**
+
+Usage: find /home -name "*.txt"
+
+**grep - search and print lines with required parameter**
+
+Usage: grep "error" /tmp/error.log
+
+`$ grep -i "error" /tmp/error.log`
+
+`-i`: case-insensitive
+
+`-c`: Count occurrences of "error" in a file
+
+`$ grep -C 2 "TODO" file.txt`
+
+`-C`: Show lines with "TODO" and include 2 lines of context before and after:
+
+`$ grep -l "TODO" *`
+
+`-l`: Find all files in the current directory that contain "TODO":
+
+
 ## Soft link:
 
 A soft link (or symbolic link) is a special type of file that contains a reference (path) to another file or directory. It acts as a shortcut or alias.
