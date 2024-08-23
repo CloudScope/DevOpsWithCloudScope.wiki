@@ -6,7 +6,7 @@ A thread is a lightweight process that can run concurrently with other threads i
 
 Threads provide a way to perform multiple tasks simultaneously within a single process, which can improve performance and responsiveness.
 
-**Difference between Threads and Process.**
+## **Difference between Threads and Process.**
 
 1. **Definition**
 
@@ -42,11 +42,11 @@ Threads provide a way to perform multiple tasks simultaneously within a single p
 
     * **Overhead**: Threads have lower overhead for context switching compared to processes because they share the same memory space.
 
-**Concurrency**
+## **Concurrency**
 
 * **Concurrency** is about dealing with many tasks at once, but not necessarily executing them simultaneously. It involves managing multiple tasks that may run concurrently but not in parallel.
 
-**Parallelism**
+## **Parallelism**
 
 * **Parallelism** is about executing multiple tasks simultaneously, which is possible on multi-core processors.
 
