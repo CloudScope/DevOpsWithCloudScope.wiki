@@ -63,6 +63,9 @@ Login Prompt: After all services are started, the system presents the user with 
 8. **Shell/User Environment**
 User Session: Once logged in, the user’s environment is initialized, including loading environment variables, shell configuration files, and user-specific settings. The user can then start using the system.
 
+![image](https://github.com/user-attachments/assets/e485179a-c247-439a-9bc0-65fc9aa15978)
+
+
 ## Summary of the Boot Process
 
 **BIOS/UEFI Initialization**: Hardware initialization and POST.
