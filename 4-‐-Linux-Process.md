@@ -183,3 +183,27 @@ In a system where higher-priority threads constantly receive CPU time, a lower-p
 * **Aging**: Implement aging strategies where the priority of waiting processes increases over time, ensuring that they eventually receive resources.
 
 * **Resource Allocation Policies**: Design policies that prevent indefinite postponement of processes, ensuring all processes eventually get the required resources.
+
+## Scheduling Algorithms in Operating System
+
+**Preemptive Scheduling Algorithms**
+
+In these algorithms, processes are assigned with priority. Whenever a high-priority process comes in, the lower-priority process that has occupied the CPU is preempted. That is, it releases the CPU, and the high-priority process takes the CPU for its execution.
+
+**Non-Preemptive Scheduling Algorithms**
+
+In these algorithms, we cannot preempt the process. That is, once a process is running on the CPU, it will release it either by context switching or terminating. Often, these are the types of algorithms that can be used because of the limitations of the hardware.
+
+Types of Scheduling Algorithms in OS.
+
+1. First Come First Serve (FCFS) 
+
+2. Shortest Job First (SJF) 
+
+3. RoundRobin
+
+4. Shortest Remaining Time First (SRTF)
+
+
+
+
