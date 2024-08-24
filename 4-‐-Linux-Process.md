@@ -204,6 +204,8 @@ Types of Scheduling Algorithms in OS.
 
 4. Shortest Remaining Time First (SRTF)
 
+Ref: https://www.scaler.com/topics/operating-system/scheduling-algorithms-in-os/
+
 
 
 
