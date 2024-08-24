@@ -92,4 +92,94 @@ Example: pkill process_name terminates all processes matching the name.
 
 **SIGSTOP (19)**: Pauses the process (can be resumed with SIGCONT).
 
+## Different type of conditions in linux process.
 
+### 1. **Race Condition**
+
+**Definition**: A race condition occurs when the outcome of a program depends on the sequence or timing of uncontrollable events, such as the 
+
+order of execution of concurrent threads or processes. This typically happens when multiple threads or processes access shared resources 
+
+concurrently without proper synchronization.
+
+**Characteristics**:
+
+* **Unpredictable Behavior**: The result of the program can vary with different executions due to the non-deterministic order of thread/process execution.
+
+* **Data Corruption**: If multiple threads/processes read and write to shared data without synchronization, data inconsistency and corruption can occur.
+
+* **Common Scenarios**: Updating a shared variable, accessing a file, or modifying data structures concurrently.
+
+**Prevention**:
+
+* **Mutexes**: Use mutexes to protect critical sections of code that access shared resources.
+
+* **Atomic Operations**: Use atomic operations for simple updates to shared variables.
+
+* **Condition Variables**: Use condition variables to coordinate thread execution.
+
+### 2. **Deadlocks**
+
+* **Definition**: A deadlock is a situation where two or more processes or threads are unable to proceed because each is waiting for the other to release resources. This results in a situation where none of the involved processes can continue, effectively causing the system to halt.
+
+**Characteristics**:
+
+* **Circular Wait**: A set of processes are waiting for resources held by each other, forming a circular chain.
+
+* **Resource Holding**: Processes hold resources while waiting for additional resources that are currently held by other processes.
+
+* **Mutual Exclusion**: At least one resource is held in a non-shareable mode (only one process can use it at a time).
+
+**Prevention**:
+
+* **Resource Ordering**: Always acquire locks in a consistent, predefined order.
+
+* **Timeouts**: Use timeouts when trying to acquire locks to avoid indefinite waiting.
+
+* **Deadlock Detection**: Implement mechanisms to detect and recover from deadlocks, such as resource allocation graphs.
+
+* **Avoid Nested Locks**: Minimize or avoid nested locking when possible to reduce the risk of deadlocks.
+
+### 3. **Livelocks**
+
+**Definition**: A livelock occurs when a process or thread keeps changing states in response to other processes or threads, but no progress is made. Unlike a deadlock, where processes are stuck waiting for resources indefinitely, in a livelock, processes are actively trying to make progress but are unable to do so due to constant interference from each other.
+
+**Characteristics**:
+
+* **Active State**: Processes or threads are not idle but are continuously trying to complete their tasks.
+
+* **Continuous Change**: They keep changing their state or actions in response to each other, but no actual progress towards the intended goal is achieved.
+
+* **Interference**: The interference usually happens because processes or threads are constantly adjusting their actions in response to the states or actions of others.
+
+**Prevention**:
+
+* **Backoff Strategies**: Implement backoff strategies where processes or threads wait for a while before retrying, thus reducing the chance of livelock.
+
+* **Avoiding Overly Aggressive Retry**: Ensure that retry logic does not lead to continuous interference.
+
+* **Proper Resource Allocation**: Use resource allocation strategies to prevent continuous interference between processes.
+
+### 4. **Starvation**
+
+**Definition**: Starvation occurs when a process or thread is perpetually denied the resources it needs to proceed, even though other processes or threads are receiving resources. This often happens when resources are allocated to other processes while the starved process is continuously ignored or delayed.
+
+**Characteristics**:
+
+* **Resource Denial**: A process or thread is unable to gain access to necessary resources due to continuous allocation to other processes.
+
+* **Prolonged Waiting**: The affected process or thread waits indefinitely or for an unreasonably long time while other processes or threads continually access the resources.
+
+* **Priority Issues**: Often arises in systems with priority-based scheduling where lower-priority processes might be starved of CPU time.
+
+Example:
+
+In a system where higher-priority threads constantly receive CPU time, a lower-priority thread might never get a chance to execute, leading to starvation.
+
+**Prevention**:
+
+* **Fair Scheduling Algorithms**: Use scheduling algorithms that ensure all processes or threads get a fair share of resources. For example, Round Robin scheduling helps in ensuring that all processes get a chance to execute.
+
+* **Aging**: Implement aging strategies where the priority of waiting processes increases over time, ensuring that they eventually receive resources.
+
+* **Resource Allocation Policies**: Design policies that prevent indefinite postponement of processes, ensuring all processes eventually get the required resources.
