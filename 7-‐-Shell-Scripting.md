@@ -129,6 +129,92 @@ Use `-x` option to debug scripts, which prints each command before executing it.
 `bash -x myscript.sh`
 
 
+## Variables
+
+1. **Global Variables**
+
+**Definition**: Global variables are variables that are accessible throughout the entire script. Once a global variable is defined, it can be used anywhere within the script.
+
+**Usage**: Global variables are useful when you need to share data between different parts of the script or across functions.
+
+    #!/bin/bash
+
+    # Define a global variable
+
+    global_var="I am global"
+
+    # Function that uses the global variable
+
+    function print_global() {
+        echo $global_var
+    }
+
+    print_global  # Output: I am global
+
+2. **Local Variables**
+
+**Definition**: Local variables are variables that are confined to the scope of a function. They are not accessible outside the function in which they are defined.
+
+**Usage**: Local variables are useful for keeping function-specific data and avoiding unintended interactions with global variables.
+
+    #!/bin/bash
+
+    # Define a global variable
+
+    global_var="I am global"
+
+    # Function that uses a local variable
+
+    function my_function() {
+
+        local local_var="I am local"
+
+        echo $local_var
+
+        echo $global_var  # Accessing global variable inside function
+
+    }
+
+    my_function  # Output: I am local
+
+    echo $local_var  # Output: (nothing, as local_var is not accessible outside the function)
+
+    echo $global_var  # Output: I am global
+
+3. **Environment Variables**
+
+**Definition**: Environment variables are global variables that are available to all processes running in the shell session. They are typically used to pass configuration data to programs and scripts.
+
+**Usage**: Environment variables can be used to configure system settings, specify paths, and more. They are set and exported so that they are inherited by subprocesses and child processes.
+
+    #!/bin/bash
+
+    # Set an environment variable
+
+    export MY_ENV_VAR="I am an environment variable"
+
+    # Function that uses the environment variable
+
+    function print_env_var() {
+
+        echo $MY_ENV_VAR
+
+    }
+
+    print_env_var  # Output: I am an environment variable
+
+## Summary of Key Differences
+
+* **Global Variables**: Accessible throughout the script, including all functions.
+
+* **Local Variables**: Restricted to the function where they are defined; not accessible outside that function.
+
+* **Environment Variables**: Available to all processes in the shell session and its child processes. Defined with export to ensure they are available outside the current shell.
+
+
+
+
+
 
 
 
