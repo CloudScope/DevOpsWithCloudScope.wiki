@@ -39,35 +39,38 @@ To create a shell script:
 
   * Control Structures: Shell scripts support conditional statements and loops.
 
-     * Conditional Statements (if)
+      * Conditional Statements (if)
 
-`if [ "$name" == "John" ]; then`
+            if [ "$name" == "John" ]; then
 
-    `echo "Hello, John!"`
+                 echo "Hello, John!"
 
-`else`
+            else
+      
+                echo "Hello, stranger!"
 
-    `echo "Hello, stranger!"`
+            if
 
-`fi`
+
 
    * Loops (for, while):
 
-`for i in 1 2 3; do`
+    for i in 1 2 3; do
 
-    `echo "Number $i"`
+        echo "Number $i"
 
-`done`
+    done
 
-`count=1`
 
-`while [ $count -le 3 ]; do`
+    count=1
 
-    `echo "Count $count"`
+    while [ $count -le 3 ]; do
 
-    `count=$((count + 1))`
+        echo "Count $count"
 
-`done`
+        count=$((count + 1))
+
+    done
 
 ## Making a Script Executable
 
@@ -91,17 +94,27 @@ Run the script with:
 
 `awk, sed`: Text processing tools.
 
+`$?`: last command execution result
+
+    0: success
+
+    1: General error
+
+    130: Terminated by ctrl + c
+
+    127: Command not found
+
 ## Using Functions
 
 You can define functions in a shell script to organize and reuse code.
 
-`my_function() {`
+    my_function() {
 
-    `echo "This is a function"`
+       echo "This is a function"
 
-`}`
+    }
 
-`my_function`
+    my_function
 
 ## Error Handling
 
