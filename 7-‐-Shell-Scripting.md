@@ -283,6 +283,56 @@ In Zsh, @ is used similarly to how it's used in Bash for arrays, but it can also
 
 In this Zsh example, ${my_array[@]} accesses all elements of my_array.
 
+## `tee` Command
+
+**Usage**: **command | tee [options] file**
+
+**Function**: Reads from standard input and writes to both standard output and the specified file. Useful for logging output while still displaying it on the terminal.
+
+Options:
+
+`-a`: Append to the file instead of overwriting.
+
+`-i`: Ignore the interrupt signals.
+
+    echo "Log this line" | tee log.txt
+
+    echo "Another log entry" | tee -a log.txt
+
+## `>` (Redirection with File Descriptor Manipulation)
+
+  * **Usage**: `command > file 2>&1`
+
+  * **Function**: Redirects both stdout and stderr to the same file. 2>&1 means redirect stderr (2) to the same place as stdout (1).
+
+        ls /some_directory > output.log 2>&1
+
+## `2>` (Standard Error Redirection)
+
+**Usage**: **command 2> file**
+
+**Function**: Redirects the standard error (stderr) of command to file. If file already exists, it will be overwritten.
+ 
+    ls non_existent_file 2> error.log
+
+## 2>> (Append Standard Error)
+
+**Usage: command 2>> file**
+
+**Function**: Appends the standard error of command to file. If file does not exist, it will be created.
+
+    ls another_non_existent_file 2>> error.log
+
+## `>>` (Append Standard Output)
+
+**Usage: command >> file**
+
+**Function**: Appends the standard output of command to file. If file does not exist, it will be created.
+
+    echo "Another line" >> output.txt
+
+
+
 
 
 
