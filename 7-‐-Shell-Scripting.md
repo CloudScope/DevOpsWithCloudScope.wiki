@@ -307,11 +307,11 @@ Options:
 
         ls /some_directory > output.log 2>&1
 
-  * **Usage: command > file**
+  * **Usage: `command > file`**
 
   * **Function**: Redirects the standard output (stdout) of command to file. If file already exists, it will be overwritten.
 
-    echo "Hello, World!" > output.txt
+        echo "Hello, World!" > output.txt
 
 ## `2>` (Standard Error Redirection)
 
