@@ -68,4 +68,3 @@ Regex (regular expressions) in Linux is a powerful tool for searching, matching,
 - Use extended regex with `-E` in commands like `grep` and `sed` for more complex patterns.
 - Test your regex with tools like `regex101.com` for validation and troubleshooting.
 
-Let me know if you need specific examples or explanations of any part!
