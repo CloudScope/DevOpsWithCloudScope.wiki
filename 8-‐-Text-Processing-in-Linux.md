@@ -156,6 +156,52 @@ Delete a line with sed
 
 `sed -i 's/old/new/' filename.txt` replaces 'old' with 'new', with modify original file)
 
+## awk
+
+`awk` is a versatile command-line tool for pattern scanning and processing. It is used for extracting and manipulating text data, often from text files or command outputs. 
+
+    awk '{ print $1 }' file.txt
+
+Commonly Used Options:
+
+`-F`: Specify the field separator (default is whitespace).
+
+    awk -F ',' '{ print $1 }' file.csv
+
+Example: 
+
+`awk -F ':' '{ print $1, $2 }' /etc/passwd` prints the first and second fields of each line separated by a colon.
+
+`-f`: Read awk commands from a file.
+
+    awk -f script.awk file
+
+Example: 
+
+If script.awk contains print $1, awk -f script.awk file.txt prints the first field of each line.
+
+`-v`: Assign values to awk variables from the command line.
+
+    awk -v var=value '{ print var }' file
+
+Example: 
+
+`awk -v max=10 '{ if ($1 > max) print $1 }' file.txt` prints values greater than 10.
+
+`-W`: Specify various options (e.g., compat, re-interval).
+
+    awk -W compat 'commands' file
+
+Example: 
+
+`awk -W interactive 'BEGIN { print "Hello, World!" }'`
+
+    awk -F '.' {print $1 $2 "," $3}
+
+This will separated by dot (.) and put comma (,) between 2nd and 3rd word.
+
+
+
 
 
 
