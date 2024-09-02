@@ -200,6 +200,10 @@ Example:
 
 This will separated by dot (.) and put comma (,) between 2nd and 3rd word.
 
+Count the number of lines in a file:
+
+    awk 'END { print NR }' file.txt
+
 
 
 
