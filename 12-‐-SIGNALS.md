@@ -81,36 +81,14 @@ Some of the most commonly used signals include:
      trap "echo 'Interrupted!'; exit" SIGINT
      ```
 
-3. **Handling Signals in C**:
-   - Use the `signal` or `sigaction` functions to define custom handlers.
-   - Example:
-     ```c
-     #include <signal.h>
-     #include <stdio.h>
-     #include <unistd.h>
-
-     void handle_sigint(int sig) {
-         printf("Caught signal %d\n", sig);
-     }
-
-     int main() {
-         signal(SIGINT, handle_sigint);  // Register handler for SIGINT
-         while (1) {
-             printf("Running...\n");
-             sleep(1);
-         }
-         return 0;
-     }
-     ```
-
-4. **Ignoring Signals**:
+3. **Ignoring Signals**:
    - Some signals can be ignored using signal handlers.
    - Example: Ignore `SIGINT`:
      ```bash
      trap '' SIGINT
      ```
 
-5. **Uncatchable Signals**:
+4. **Uncatchable Signals**:
    - Signals like `SIGKILL` (9) and `SIGSTOP` (19) cannot be caught, ignored, or handled by the process.
 
 ### Summary
