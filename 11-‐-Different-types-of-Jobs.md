@@ -10,7 +10,7 @@
    - You can't use the terminal for other commands until the job finishes.
    - Example: Running a script in the foreground:
      ```bash
-     ./script.sh
+     sleep 60
      ```
 
 2. **Background Jobs**:
@@ -18,7 +18,7 @@
    - You can start a job in the background by appending `&` at the end of the command.
    - Example:
      ```bash
-     ./script.sh &
+     sleep 60 &
      ```
 
 3. **Job Control Commands**:
