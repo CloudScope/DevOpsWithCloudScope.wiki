@@ -105,4 +105,3 @@ In shell scripting, lists are often just space-separated strings or newline-sepa
 - Associative arrays allow mapping of keys to values and are available in newer versions of Bash.
 - Lists are more flexible for iteration and are commonly used in shell scripts for handling command outputs.
   
-Understanding these structures allows efficient data manipulation and script management in shell scripting. Let me know if you need more examples or have specific use cases in mind!
