@@ -337,8 +337,125 @@ Options:
 
     echo "Another line" >> output.txt
 
+# File system flag usages
 
+When working with shell scripts, especially in Bash, it's common to use conditional statements (`if-else`) with file system flags to check the properties of files and directories. Below are some common flags and how they are used in `if-else` conditions:
 
+### Common File Flags in Bash:
+
+1. **`-d`**: Checks if the specified path is a directory.
+   ```bash
+   if [ -d "/path/to/directory" ]; then
+       echo "It's a directory"
+   else
+       echo "It's not a directory"
+   fi
+   ```
+
+2. **`-f`**: Checks if the specified path is a regular file.
+   ```bash
+   if [ -f "/path/to/file" ]; then
+       echo "It's a file"
+   else
+       echo "It's not a file"
+   fi
+   ```
+
+3. **`-e`**: Checks if the file or directory exists.
+   ```bash
+   if [ -e "/path/to/item" ]; then
+       echo "It exists"
+   else
+       echo "It does not exist"
+   fi
+   ```
+
+4. **`-r`**: Checks if the file or directory is readable.
+   ```bash
+   if [ -r "/path/to/file" ]; then
+       echo "It's readable"
+   else
+       echo "It's not readable"
+   fi
+   ```
+
+5. **`-w`**: Checks if the file or directory is writable.
+   ```bash
+   if [ -w "/path/to/file" ]; then
+       echo "It's writable"
+   else
+       echo "It's not writable"
+   fi
+   ```
+
+6. **`-x`**: Checks if the file or directory is executable.
+   ```bash
+   if [ -x "/path/to/file" ]; then
+       echo "It's executable"
+   else
+       echo "It's not executable"
+   fi
+   ```
+
+7. **`-s`**: Checks if the file is not empty (size greater than zero).
+   ```bash
+   if [ -s "/path/to/file" ]; then
+       echo "File is not empty"
+   else
+       echo "File is empty"
+   fi
+   ```
+
+8. **`-L`**: Checks if the specified path is a symbolic link.
+   ```bash
+   if [ -L "/path/to/link" ]; then
+       echo "It's a symbolic link"
+   else
+       echo "It's not a symbolic link"
+   fi
+   ```
+
+### Example with `if-else` Conditions:
+Here's an example script that uses multiple flags in an `if-else` condition:
+
+```bash
+#!/bin/bash
+
+FILE="/path/to/some/file"
+
+if [ -e "$FILE" ]; then
+    if [ -d "$FILE" ]; then
+        echo "$FILE is a directory."
+    elif [ -f "$FILE" ]; then
+        echo "$FILE is a file."
+        
+        if [ -r "$FILE" ]; then
+            echo "It is readable."
+        fi
+        
+        if [ -w "$FILE" ]; then
+            echo "It is writable."
+        fi
+        
+        if [ -x "$FILE" ]; then
+            echo "It is executable."
+        fi
+    elif [ -L "$FILE" ]; then
+        echo "$FILE is a symbolic link."
+    else
+        echo "$FILE exists but is neither a file nor a directory."
+    fi
+else
+    echo "$FILE does not exist."
+fi
+```
+
+### Tips:
+- Use `&&` and `||` for combining conditions within an `if` statement.
+- Quoting variables is important to handle paths with spaces or special characters.
+- Check permissions and ownerships with `-r`, `-w`, and `-x` to ensure that operations are safe and authorized.
+
+These flags and examples help you control and manage your scripts by making decisions based on the characteristics of files and directories in the file system.
 
 
 
