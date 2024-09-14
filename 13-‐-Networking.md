@@ -61,7 +61,7 @@ Networking is a broad and fundamental field in computer science and IT that invo
 
 Network topologies describe the arrangement of different elements (links, nodes, etc.) in a network. Each topology has its own advantages and disadvantages and is suited for different types of network requirements. Here are the most common network topologies, each with a textual description and a simple diagram:
 
-### 1. **Bus Topology**
+### A. **Bus Topology**
 
 **Description:**
 - All devices are connected to a single central cable, known as the bus or backbone.
@@ -80,7 +80,7 @@ Network topologies describe the arrangement of different elements (links, nodes,
       E
 ```
 
-### 2. **Star Topology**
+### B. **Star Topology**
 
 **Description:**
 - All devices are connected to a central hub or switch.
@@ -106,7 +106,7 @@ Network topologies describe the arrangement of different elements (links, nodes,
    D          E
 ```
 
-### 3. **Ring Topology**
+### C. **Ring Topology**
 
 **Description:**
 - Devices are connected in a circular fashion, with each device having exactly two neighbors.
@@ -123,7 +123,7 @@ Network topologies describe the arrangement of different elements (links, nodes,
      D
 ```
 
-### 4. **Mesh Topology**
+### D. **Mesh Topology**
 
 **Description:**
 - Each device is connected to every other device in the network, creating multiple paths for data to travel.
@@ -142,7 +142,7 @@ Network topologies describe the arrangement of different elements (links, nodes,
        E
 ```
 
-### 5. **Tree Topology**
+### E. **Tree Topology**
 
 **Description:**
 - A hybrid topology that combines characteristics of star and bus topologies.
@@ -161,7 +161,7 @@ Network topologies describe the arrangement of different elements (links, nodes,
      F   G   H   I
 ```
 
-### 6. **Hybrid Topology**
+### F. **Hybrid Topology**
 
 **Description:**
 - Combines two or more different topologies to leverage the advantages of each.
