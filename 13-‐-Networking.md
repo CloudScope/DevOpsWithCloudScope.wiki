@@ -254,3 +254,77 @@ Network architecture models provide structured frameworks for designing and mana
        | Peer 4|--------+
        +-------+
 ```
+
+Network communication types are crucial for understanding how data is transmitted and managed across networks. These types determine how data is communicated between devices and can be categorized based on several factors, including direction, transmission method, and communication protocols. Here’s a detailed overview of the various network communication types:
+
+### 1. **Communication Direction**
+
+1. **Unicast**
+   - **Definition:** Data is sent from a single sender to a specific receiver.
+   - **Characteristics:**
+     - Direct communication.
+     - Each packet is addressed to one destination device.
+     - Ensures data is only sent to the intended recipient.
+   - **Use Case:** Web browsing, email.
+
+   **Example:**
+   - A user sends an email to a specific recipient.
+
+   **Diagram:**
+
+   ```
+     Sender
+       |
+       |
+       V
+     Receiver
+   ```
+
+2. **Broadcast**
+   - **Definition:** Data is sent from one sender to all devices on a network segment.
+   - **Characteristics:**
+     - One-to-all communication.
+     - Every device on the network segment receives the data.
+     - Often used for network discovery protocols and announcements.
+   - **Use Case:** ARP (Address Resolution Protocol) requests.
+
+   **Example:**
+   - A network switch sending a broadcast frame to all devices to discover the MAC address of a device.
+
+   **Diagram:**
+
+   ```
+     Sender
+       |
+       |
+    --------
+   |        |
+   |        |
+   V        V
+  Device 1 Device 2
+   ```
+
+3. **Multicast**
+   - **Definition:** Data is sent from one sender to a specific group of devices.
+   - **Characteristics:**
+     - One-to-many communication.
+     - Data is only sent to devices that are part of a multicast group.
+     - Efficient for sending the same data to multiple devices.
+   - **Use Case:** Streaming media, video conferencing.
+
+   **Example:**
+   - A live video stream sent to subscribers of a video service.
+
+   **Diagram:**
+
+   ```
+     Sender
+       |
+       |
+    ------
+   |      |
+   |      |
+   V      V
+  Device A Device B
+   ```
+
