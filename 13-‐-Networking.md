@@ -302,6 +302,7 @@ Network communication types are crucial for understanding how data is transmitte
    |        |
    V        V
   Device 1 Device 2
+
   ```
 
 3. **Multicast**
