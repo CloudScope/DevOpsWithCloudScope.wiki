@@ -302,7 +302,7 @@ Network communication types are crucial for understanding how data is transmitte
    |        |
    V        V
   Device 1 Device 2
-   ```
+  ```
 
 3. **Multicast**
    - **Definition:** Data is sent from one sender to a specific group of devices.
@@ -326,5 +326,5 @@ Network communication types are crucial for understanding how data is transmitte
    |      |
    V      V
   Device A Device B
-   ```
+  ```
 
