@@ -56,3 +56,94 @@ Certainly! Below is a textual representation of the OSI model along with a brief
 - **Decapsulation:** As data ascends from Layer 1 to Layer 7, headers (or trailers) are removed, and the data is processed according to each layer’s function.
 
 This model helps in understanding and designing network communication systems by breaking down complex processes into manageable, distinct functions.
+
+Encapsulation and decapsulation are fundamental concepts in networking that describe how data is prepared for transmission over a network and how it is interpreted upon receipt. These processes align with the OSI model's layers and their responsibilities.
+
+### Encapsulation
+
+**Encapsulation** is the process of wrapping data with protocol information at each layer of the OSI model as it is prepared for transmission from the source to the destination.
+
+Here’s how encapsulation works across the OSI model layers:
+
+1. **Application Layer (Layer 7):**
+   - **Role:** Generates data or application payload, such as a web page or email.
+   - **Data Unit:** Data.
+
+2. **Presentation Layer (Layer 6):**
+   - **Role:** Translates or formats the data from the Application Layer. This can include data encryption or compression.
+   - **Data Unit:** Data.
+
+3. **Session Layer (Layer 5):**
+   - **Role:** Manages sessions and maintains communication state.
+   - **Data Unit:** Data.
+
+4. **Transport Layer (Layer 4):**
+   - **Role:** Segments data into smaller units for transmission. Adds headers for error detection, correction, and flow control.
+   - **Data Unit:** Segments (TCP) or Datagrams (UDP).
+
+5. **Network Layer (Layer 3):**
+   - **Role:** Adds logical addressing (e.g., IP addresses) and routes packets to the destination network.
+   - **Data Unit:** Packets.
+
+6. **Data Link Layer (Layer 2):**
+   - **Role:** Encapsulates packets into frames, adding MAC addresses for local network delivery. Handles error detection and flow control on the local network.
+   - **Data Unit:** Frames.
+
+7. **Physical Layer (Layer 1):**
+   - **Role:** Converts frames into electrical, optical, or radio signals suitable for transmission over physical media.
+   - **Data Unit:** Bits.
+
+**Encapsulation Example:**
+
+- **Application Data**: A user’s email message.
+- **Presentation Layer**: The email is formatted and encrypted.
+- **Session Layer**: A session is established for the email transfer.
+- **Transport Layer**: The email data is segmented into smaller pieces, each with a TCP or UDP header.
+- **Network Layer**: Each segment is encapsulated into a packet with an IP address.
+- **Data Link Layer**: Packets are encapsulated into frames with MAC addresses.
+- **Physical Layer**: Frames are converted into bits and transmitted over the network.
+
+### Decapsulation
+
+**Decapsulation** is the reverse process of encapsulation. It occurs at the receiving end where the data is processed from the lowest layer up to the highest layer. The headers and trailers added at each layer during encapsulation are removed in reverse order to extract the original data.
+
+Here’s how decapsulation works across the OSI model layers:
+
+1. **Physical Layer (Layer 1):**
+   - **Role:** Receives the raw bits from the physical medium.
+   - **Data Unit:** Bits.
+
+2. **Data Link Layer (Layer 2):**
+   - **Role:** Receives frames, checks for errors, and extracts packets from the frames.
+   - **Data Unit:** Packets.
+
+3. **Network Layer (Layer 3):**
+   - **Role:** Extracts data segments from packets, performs routing, and checks logical addresses.
+   - **Data Unit:** Segments (TCP) or Datagrams (UDP).
+
+4. **Transport Layer (Layer 4):**
+   - **Role:** Reassembles data segments into a complete message, checks for errors and flow control.
+   - **Data Unit:** Data.
+
+5. **Session Layer (Layer 5):**
+   - **Role:** Manages the session, maintains the state of the communication.
+   - **Data Unit:** Data.
+
+6. **Presentation Layer (Layer 6):**
+   - **Role:** Decrypts and translates data into a format usable by the Application Layer.
+   - **Data Unit:** Data.
+
+7. **Application Layer (Layer 7):**
+   - **Role:** Delivers the final data to the application (e.g., displaying the email message).
+   - **Data Unit:** Data.
+
+**Decapsulation Example:**
+
+- **Bits**: The raw signal is received and converted back into frames.
+- **Frames**: Frames are analyzed to extract packets.
+- **Packets**: Packets are processed to extract segments.
+- **Segments**: Segments are reassembled into a complete message.
+- **Data**: The message is translated and decrypted if needed.
+- **Application Data**: The final data is delivered to the application, such as an email client displaying the received message.
+
+In summary, **encapsulation** prepares data for transmission by adding necessary protocol information at each layer, while **decapsulation** extracts and processes the data upon arrival by removing these protocol headers.
