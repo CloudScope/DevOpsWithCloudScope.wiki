@@ -211,4 +211,46 @@ These topologies offer different ways to organize and connect network devices, e
 - **Network Function Virtualization (NFV):** Virtualizes network functions to run on general-purpose hardware, reducing costs and improving scalability.
 - **5G Networks:** The latest generation of mobile networks providing higher speeds, lower latency, and increased capacity.
 
-These notes cover the fundamental aspects of networking and provide a foundation for deeper exploration into each area. Networking is a dynamic field with ongoing advancements, making continuous learning important for professionals and enthusiasts.
+### **Network Architecture Models**
+
+Network architecture models provide structured frameworks for designing and managing network systems. They define how various network components interact and serve specific purposes. Below are some common network architecture models, each illustrated with a textual diagram.
+
+### 1. **Client-Server Model**
+
+**Description:**
+- In this model, clients request services and resources from centralized servers. Servers provide resources or services, such as files, databases, or applications, to multiple clients.
+- It’s widely used in enterprise networks, web services, and email systems.
+
+**Diagram:**
+
+```
+        +------------+
+        |   Server   |
+        +-----+------+
+              |
+              |
+      +-------+-------+
+      |               |
++-----+-----+   +-----+-----+
+|  Client 1  |   |  Client 2  |
++------------+   +------------+
+```
+
+### 2. **Peer-to-Peer (P2P) Model**
+
+**Description:**
+- In a P2P network, each device (peer) acts as both a client and a server. Peers share resources and data directly with each other without relying on a centralized server.
+- Common in file-sharing networks and small office or home networks.
+
+**Diagram:**
+
+```
++-------+    +-------+    +-------+
+| Peer 1|----| Peer 2|----| Peer 3|
++-------+    +-------+    +-------+
+     \          /          /
+      \        /          /
+       +-------+        +
+       | Peer 4|--------+
+       +-------+
+```
