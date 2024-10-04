@@ -86,3 +86,46 @@ Possible super keys could include:
 - **Normalization**: Understanding super keys aids in the normalization process, which minimizes redundancy and dependency within database tables.
 
 - **Database Design**: Identifying super keys is a critical step in designing relational databases, as it helps define relationships between tables.
+
+### Candidate Keys in RDBMS
+
+A **candidate key** is a specific type of key in a relational database that can uniquely identify each record in a table. It is a subset of super keys, characterized by its minimality—meaning it contains no unnecessary attributes. If any attribute is removed from a candidate key, it will no longer have the property of uniqueness.
+
+#### Key Characteristics of Candidate Keys
+
+1. **Uniqueness**: Each candidate key must uniquely identify each row in the table.
+
+2. **Minimality**: A candidate key cannot have any extra attributes beyond those necessary for uniqueness. Removing any attribute from a candidate key will result in it no longer uniquely identifying the records.
+
+3. **Multiple Candidates**: A table can have multiple candidate keys. For example, both an employee ID and an email address could serve as unique identifiers for employee records.
+
+#### Example
+
+Consider a table named `Students` with the following columns:
+
+- **StudentID**
+- **Email**
+- **FirstName**
+- **LastName**
+
+In this example, both `StudentID` and `Email` can serve as candidate keys because:
+
+- **{StudentID}**: Uniquely identifies each student.
+- **{Email}**: Assuming each student has a unique email address.
+
+#### Distinction from Other Keys
+
+- **Super Key**: A superset of candidate keys that includes any combination of attributes that can uniquely identify a row. For example, `{StudentID, FirstName}` is a super key but not a candidate key because it contains unnecessary attributes.
+
+- **Primary Key**: One of the candidate keys is selected to be the primary key, which is used to uniquely identify records in the table. A primary key must not contain NULL values.
+
+- **Alternate Key**: Any candidate key that is not selected as the primary key. For instance, if `StudentID` is chosen as the primary key, then `Email` becomes an alternate key.
+
+#### Importance of Candidate Keys
+
+1. **Data Integrity**: Ensuring that records can be uniquely identified prevents duplication and maintains data integrity.
+
+2. **Database Design**: Identifying candidate keys is crucial in the database design process, aiding in normalization and establishing relationships between tables.
+
+3. **Query Optimization**: Candidate keys can improve the performance of database queries by allowing efficient indexing.
+
