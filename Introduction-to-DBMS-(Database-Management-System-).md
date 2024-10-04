@@ -223,3 +223,58 @@ Composite keys are commonly used in scenarios such as:
 2. **Normalization**: Composite keys facilitate the normalization process by allowing a more flexible design of relational databases.
 
 3. **Efficient Querying**: Composite keys can optimize query performance, especially when indexing is applied, as they can leverage multiple attributes for faster data retrieval.
+
+
+### Foreign Keys in RDBMS
+
+A **foreign key** is an attribute (or a set of attributes) in one table that establishes a link between the data in two tables. It acts as a reference to the primary key in another table, enabling relationships between tables and enforcing referential integrity.
+
+#### Key Characteristics of Foreign Keys
+
+1. **Reference to Primary Key**: A foreign key in one table points to a primary key in another table, establishing a relationship between the two.
+
+2. **Non-uniqueness**: Unlike primary keys, foreign keys can contain duplicate values. Multiple records in the child table can refer to the same record in the parent table.
+
+3. **NULL Values**: Foreign keys can accept NULL values unless specified otherwise. A NULL foreign key means that the record does not currently reference a record in the parent table.
+
+4. **Enforcement of Referential Integrity**: Foreign keys help maintain data integrity by ensuring that the value in the foreign key column must either match a value in the referenced primary key or be NULL.
+
+#### Example
+
+Consider two tables: `Students` and `CourseEnrollments`.
+
+**Students Table:**
+
+| StudentID (PK) | FirstName | LastName |
+|-----------------|-----------|----------|
+| 1               | John      | Doe      |
+| 2               | Jane      | Smith    |
+
+**CourseEnrollments Table:**
+
+| EnrollmentID (PK) | StudentID (FK) | CourseID |
+|-------------------|----------------|----------|
+| 1                 | 1              | 101      |
+| 2                 | 1              | 102      |
+| 3                 | 2              | 101      |
+
+In this example:
+- `StudentID` in the `CourseEnrollments` table is a foreign key that references the `StudentID` primary key in the `Students` table.
+- This relationship indicates which students are enrolled in which courses.
+
+#### Importance of Foreign Keys
+
+1. **Data Integrity**: Foreign keys help maintain data integrity by ensuring that relationships between tables are valid. For instance, you cannot have a course enrollment for a non-existent student.
+
+2. **Establishing Relationships**: Foreign keys are essential for establishing relationships between tables, facilitating JOIN operations for retrieving related data.
+
+3. **Cascading Actions**: Foreign keys can define actions such as cascading updates or deletes. For example, if a student is deleted from the `Students` table, related entries in the `CourseEnrollments` table can also be deleted automatically.
+
+4. **Normalization**: Foreign keys support the normalization process by allowing the design of relational databases with minimal redundancy.
+
+#### Distinction from Other Keys
+
+- **Primary Key**: A primary key uniquely identifies records in its own table, whereas a foreign key references a primary key in another table.
+
+- **Composite Key**: A composite key can include foreign keys, allowing the relationship to involve multiple attributes.
+
