@@ -315,3 +315,55 @@ In this example:
   - Can contain duplicate values and NULLs.
   - Enforces referential integrity between related tables.
 - **Example**: In the `CourseEnrollments` table, {StudentID} is a foreign key referencing {StudentID} in the `Students` table.
+
+
+
+### Example Scenario: University Database
+
+#### Table 1: Students
+
+| **StudentID** (PK) | **Email**           | **FirstName** | **LastName** |
+|---------------------|---------------------|----------------|---------------|
+| 1                   | john.doe@example.com| John           | Doe           |
+| 2                   | jane.smith@example.com| Jane         | Smith         |
+| 3                   | alice.jones@example.com| Alice       | Jones         |
+
+**Keys in the Students Table**:
+- **Primary Key**: `StudentID` (uniquely identifies each student)
+- **Candidate Keys**: `{StudentID}`, `{Email}` (both can uniquely identify students)
+- **Super Keys**: `{StudentID}`, `{Email}`, `{StudentID, FirstName}`, `{StudentID, LastName}` (all can uniquely identify records)
+
+#### Table 2: Courses
+
+| **CourseID** (PK) | **CourseName**   |
+|--------------------|------------------|
+| 101                | Mathematics       |
+| 102                | History           |
+| 103                | Biology           |
+
+**Keys in the Courses Table**:
+- **Primary Key**: `CourseID`
+- **Candidate Keys**: `{CourseID}`
+- **Super Keys**: `{CourseID}`, `{CourseID, CourseName}`
+
+#### Table 3: CourseEnrollments
+
+| **EnrollmentID** (PK) | **StudentID** (FK) | **CourseID** (FK) | **EnrollmentDate** |
+|------------------------|---------------------|--------------------|---------------------|
+| 1                      | 1                   | 101                | 2024-01-15          |
+| 2                      | 1                   | 102                | 2024-01-16          |
+| 3                      | 2                   | 101                | 2024-01-15          |
+| 4                      | 3                   | 103                | 2024-01-17          |
+
+**Keys in the CourseEnrollments Table**:
+- **Primary Key**: `EnrollmentID`
+- **Composite Key**: `{StudentID, CourseID}` (This combination ensures uniqueness for enrollments.)
+- **Foreign Keys**: `StudentID` (references `StudentID` in Students table), `CourseID` (references `CourseID` in Courses table)
+
+### Summary of Key Relationships
+
+- **Primary Key**: `StudentID` in `Students` table uniquely identifies each student. `EnrollmentID` in `CourseEnrollments` uniquely identifies each enrollment record.
+- **Candidate Keys**: Both `StudentID` and `Email` can serve as unique identifiers for students.
+- **Composite Key**: `{StudentID, CourseID}` uniquely identifies each enrollment, allowing for multiple enrollments per student.
+- **Foreign Keys**: `StudentID` and `CourseID` in `CourseEnrollments` create a relationship between students and courses, enforcing referential integrity.
+
