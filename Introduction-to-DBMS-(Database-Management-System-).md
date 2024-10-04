@@ -278,3 +278,40 @@ In this example:
 
 - **Composite Key**: A composite key can include foreign keys, allowing the relationship to involve multiple attributes.
 
+
+### Short Notes on Keys in RDBMS
+
+#### 1. Super Key
+- **Definition**: A set of one or more attributes that can uniquely identify each record in a table.
+- **Characteristics**:
+  - Can have redundant attributes.
+  - Ensures uniqueness of records.
+- **Example**: In a `Students` table, {StudentID}, {Email}, and {StudentID, FirstName} are all super keys.
+
+#### 2. Candidate Key
+- **Definition**: A minimal super key with no unnecessary attributes.
+- **Characteristics**:
+  - Must be unique and non-nullable.
+  - Multiple candidate keys can exist in a table.
+- **Example**: For the `Students` table, both {StudentID} and {Email} can be candidate keys.
+
+#### 3. Primary Key
+- **Definition**: A special candidate key selected to uniquely identify records in a table.
+- **Characteristics**:
+  - Must be unique and non-nullable.
+  - Only one primary key per table.
+- **Example**: In the `Students` table, {StudentID} is the primary key.
+
+#### 4. Composite Key
+- **Definition**: A primary key that consists of two or more attributes.
+- **Characteristics**:
+  - Ensures uniqueness through a combination of attributes.
+  - Can be used when a single attribute is insufficient for uniqueness.
+- **Example**: In a `CourseEnrollments` table, {StudentID, CourseID} serves as a composite key.
+
+#### 5. Foreign Key
+- **Definition**: An attribute in one table that references the primary key of another table.
+- **Characteristics**:
+  - Can contain duplicate values and NULLs.
+  - Enforces referential integrity between related tables.
+- **Example**: In the `CourseEnrollments` table, {StudentID} is a foreign key referencing {StudentID} in the `Students` table.
