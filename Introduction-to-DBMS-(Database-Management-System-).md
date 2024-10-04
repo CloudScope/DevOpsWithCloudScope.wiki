@@ -178,3 +178,48 @@ In this case, the combination of **{StudentID, CourseID}** serves as the composi
 2. **Relationship Establishment**: Primary keys are essential for defining relationships between tables in a relational database, allowing for effective joins and data retrieval.
 
 3. **Indexing**: Most database systems automatically create an index for primary keys, improving query performance and data retrieval speed.
+
+
+### Composite Key in RDBMS
+
+A **composite key** is a type of primary key that consists of two or more attributes (columns) in a table. Together, these attributes uniquely identify each record in that table. Composite keys are used when a single attribute is not sufficient to ensure uniqueness.
+
+#### Key Characteristics of Composite Keys
+
+1. **Uniqueness**: The combination of the attributes in a composite key must be unique for every record in the table.
+
+2. **Multiple Attributes**: Unlike a simple primary key, which consists of a single attribute, a composite key involves two or more attributes. Each attribute in the composite key can potentially contain duplicate values, but their combination must remain unique.
+
+3. **Non-nullable**: Like primary keys, the components of a composite key must not contain NULL values, ensuring that every record can be uniquely identified.
+
+#### Example
+
+Consider a table named `CourseEnrollments` that tracks which students are enrolled in which courses. The table might include the following columns:
+
+- **StudentID**
+- **CourseID**
+- **EnrollmentDate**
+
+In this case, neither `StudentID` nor `CourseID` alone is sufficient to uniquely identify a record, as a student can enroll in multiple courses. Therefore, the combination of **{StudentID, CourseID}** serves as the composite key, uniquely identifying each enrollment record.
+
+#### Usage of Composite Keys
+
+Composite keys are commonly used in scenarios such as:
+
+1. **Many-to-Many Relationships**: In relational databases, many-to-many relationships often require junction (or associative) tables, where composite keys are essential to uniquely identify records that connect two entities.
+
+2. **Complex Data Structures**: When data relationships are more complex, such as when multiple attributes are required to define a unique record, composite keys become invaluable.
+
+#### Distinction from Other Keys
+
+- **Primary Key**: A composite key is a type of primary key, meaning it enforces the uniqueness and non-nullability requirements of primary keys.
+
+- **Foreign Key**: A foreign key can reference a composite key, meaning a foreign key in another table can consist of the same attributes used in the composite key to maintain referential integrity.
+
+#### Importance of Composite Keys
+
+1. **Data Integrity**: They help enforce data integrity by ensuring that unique combinations of attributes exist, preventing duplicate entries.
+
+2. **Normalization**: Composite keys facilitate the normalization process by allowing a more flexible design of relational databases.
+
+3. **Efficient Querying**: Composite keys can optimize query performance, especially when indexing is applied, as they can leverage multiple attributes for faster data retrieval.
