@@ -129,3 +129,52 @@ In this example, both `StudentID` and `Email` can serve as candidate keys becaus
 
 3. **Query Optimization**: Candidate keys can improve the performance of database queries by allowing efficient indexing.
 
+
+
+### Primary Key in RDBMS
+
+A **primary key** is a specific type of candidate key in a relational database that is designated to uniquely identify each record in a table. It serves as the main reference point for records and plays a crucial role in maintaining data integrity and establishing relationships between tables.
+
+#### Key Characteristics of Primary Keys
+
+1. **Uniqueness**: Each value of a primary key must be unique across all records in the table, ensuring that no two rows can have the same primary key value.
+
+2. **Non-nullable**: A primary key must not contain NULL values. This ensures that every record can be uniquely identified.
+
+3. **Immutable**: While not a strict requirement, it is generally advisable that the values of a primary key should not change over time. This stability helps maintain the integrity of relationships with other tables.
+
+4. **Single Primary Key per Table**: Each table can have only one primary key, although that primary key may consist of a single attribute or a combination of multiple attributes (composite key).
+
+#### Example
+
+Consider a table named `Employees` with the following columns:
+
+- **EmployeeID** (Primary Key)
+- **FirstName**
+- **LastName**
+- **Email**
+
+In this example, `EmployeeID` serves as the primary key because it uniquely identifies each employee. 
+
+#### Composite Primary Key
+
+A primary key can also consist of multiple attributes. This is known as a **composite primary key**. For example, consider a `CourseEnrollments` table:
+
+- **StudentID**
+- **CourseID**
+  
+In this case, the combination of **{StudentID, CourseID}** serves as the composite primary key, uniquely identifying each enrollment record.
+
+#### Distinction from Other Keys
+
+- **Candidate Key**: A primary key is selected from the set of candidate keys. Candidate keys are potential unique identifiers, while the primary key is the one chosen for actual use.
+
+- **Foreign Key**: A foreign key is an attribute (or set of attributes) in one table that refers to the primary key in another table, establishing a relationship between the two tables.
+
+#### Importance of Primary Keys
+
+1. **Data Integrity**: Primary keys enforce entity integrity by ensuring that each record is unique and identifiable.
+
+2. **Relationship Establishment**: Primary keys are essential for defining relationships between tables in a relational database, allowing for effective joins and data retrieval.
+
+3. **Indexing**: Most database systems automatically create an index for primary keys, improving query performance and data retrieval speed.
