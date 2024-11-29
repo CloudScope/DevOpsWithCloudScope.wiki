@@ -183,6 +183,8 @@ Updating a Secret in Kubernetes is straightforward. You can edit the Secret by m
 
 ---
 
+![image](https://github.com/user-attachments/assets/3656593e-4fe9-48af-8960-7e4b9a33b3ff)
+
 ### **Best Practices for Kubernetes Secrets**
 
 1. **Enable Encryption at Rest**:
@@ -202,3 +204,11 @@ Updating a Secret in Kubernetes is straightforward. You can edit the Secret by m
 
 6. **Limit the Size of Secrets**:
    Kubernetes imposes limits on the size of objects stored in etcd. If you store large amounts of data in a Secret, it might impact Kubernetes performance or stability.
+
+
+
+
+
+
+
+
