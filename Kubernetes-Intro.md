@@ -92,6 +92,13 @@ These are the building blocks of the Kubernetes cluster. They define the desired
   - Ensures that a specified number of identical Pods are running at any given time.
   - ReplicaSets are typically managed by Deployments.
 
+![image](https://github.com/user-attachments/assets/0562212f-b49f-4da4-b05a-88fed0aca903)
+
+![image](https://github.com/user-attachments/assets/75f95cd7-c2eb-4d9d-b6ab-f33497da16c7)
+
+
+
+
 - **ConfigMaps and Secrets**:
   - **ConfigMaps** are used to store configuration data that can be consumed by Pods.
   - **Secrets** are similar to ConfigMaps, but store sensitive information (e.g., passwords or tokens) securely.
