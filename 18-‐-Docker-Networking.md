@@ -1,6 +1,6 @@
-### Docker Networking Notes for DevOps
+### Docker Networking
 
-Docker networking is essential for enabling communication between containers, external networks, and the Docker host. Below are key concepts and details you should know for DevOps:
+Docker networking is essential for enabling communication between containers, external networks, and the Docker host. Below are key concepts and details you should know:
 
 ---
 
