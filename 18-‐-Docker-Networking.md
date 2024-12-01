@@ -32,11 +32,6 @@ Docker provides different network modes for containers, each with its own use ca
 - **Description**: Provides containers with their own IP addresses on the physical network, bypassing Docker’s default network isolation.
 - **Command**: `docker network create -d macvlan --subnet=<subnet> <network_name>`
 
-#### f) **None**
-- **Use Case**: When a container doesn’t need to have any network interfaces.
-- **Description**: The container is isolated from all network access.
-- **Command**: `docker run --network none`
-
 ---
 
 ### 2. **Key Docker Networking Commands**
