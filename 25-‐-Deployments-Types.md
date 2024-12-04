@@ -164,9 +164,54 @@ spec:
                 port:
                   number: 80
 ```
-**Blue-Green Deployments** and **Canary Deployments** are two popular deployment strategies in Kubernetes that help manage application updates with minimal downtime, ensuring smooth transitions and reducing the risk of errors during updates. Let's explore both deployment strategies in detail.
+---
+A **Canary Deployment** is a strategy where a new version of the application is rolled out incrementally to a small subset of users (the "canaries"). This allows you to monitor the new version with limited exposure and reduce the impact of potential issues. If the new version performs well with the canary users, it can be gradually rolled out to the rest of the users.
 
-### 1. **Blue-Green Deployment**
+#### Key Steps in Canary Deployment:
+1. **Deploy New Version**: The new version of the application is deployed alongside the current version (existing version is still active).
+2. **Gradual Rollout**: A small percentage of traffic is routed to the new version, while the majority of users continue to access the old version.
+3. **Monitor Performance**: The new version is monitored closely for errors, performance issues, or any other problems.
+4. **Increase Traffic**: If the canary release is successful, more traffic is gradually routed to the new version.
+5. **Complete Rollout or Rollback**: Once the canary version is fully validated, the rollout can be completed. If any issues are detected, the deployment can be rolled back.
+
+#### Advantages:
+- **Gradual Rollout**: The new version is gradually tested with a small subset of users, reducing risk and making it easier to detect problems early.
+- **Minimal Risk**: Only a small portion of traffic is affected at first, so any issues can be isolated quickly without impacting all users.
+- **Scalable**: The deployment can be adjusted to release to different portions of the user base, which is useful for scaling deployments.
+
+#### Disadvantages:
+- **Complexity**: Managing the percentage of traffic going to different versions and monitoring the new version can be complex.
+- **Testing**: It may take longer to fully test the new version, as traffic is gradually rolled out instead of switching all at once.
+
+#### Example of Canary Deployment in Kubernetes:
+- **Deployment with Canary Strategy**:
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp-canary
+spec:
+  replicas: 6  # Total number of replicas for the canary deployment
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1  # Max new pods to create
+      maxUnavailable: 1  # Max old pods to be unavailable during update
+  template:
+    spec:
+      containers:
+      - name: myapp-container
+        image: myapp:v2  # Canary version
+```
+
+- **Service Routing Traffic**:
+To route traffic to both the old and new versions, Kubernetes **Services** can be configured with label selectors and traffic splitting.
+
+For example, you could update the label selector to direct a small percentage of traffic to the new version (v2) while keeping the majority on the old version (v1).
+
+---
+
+### 2. **Blue-Green Deployment**
 
 A **Blue-Green Deployment** is a strategy that reduces downtime and risk by running two identical production environments, named **Blue** and **Green**. Only one of the environments (e.g., Blue) is live at any time. When it's time to deploy a new version of the application, it is deployed to the inactive environment (Green), and then traffic is switched to the new environment.
 
@@ -231,51 +276,8 @@ spec:
       targetPort: 8080
 ```
 
-### 2. **Canary Deployment**
 
-A **Canary Deployment** is a strategy where a new version of the application is rolled out incrementally to a small subset of users (the "canaries"). This allows you to monitor the new version with limited exposure and reduce the impact of potential issues. If the new version performs well with the canary users, it can be gradually rolled out to the rest of the users.
 
-#### Key Steps in Canary Deployment:
-1. **Deploy New Version**: The new version of the application is deployed alongside the current version (existing version is still active).
-2. **Gradual Rollout**: A small percentage of traffic is routed to the new version, while the majority of users continue to access the old version.
-3. **Monitor Performance**: The new version is monitored closely for errors, performance issues, or any other problems.
-4. **Increase Traffic**: If the canary release is successful, more traffic is gradually routed to the new version.
-5. **Complete Rollout or Rollback**: Once the canary version is fully validated, the rollout can be completed. If any issues are detected, the deployment can be rolled back.
-
-#### Advantages:
-- **Gradual Rollout**: The new version is gradually tested with a small subset of users, reducing risk and making it easier to detect problems early.
-- **Minimal Risk**: Only a small portion of traffic is affected at first, so any issues can be isolated quickly without impacting all users.
-- **Scalable**: The deployment can be adjusted to release to different portions of the user base, which is useful for scaling deployments.
-
-#### Disadvantages:
-- **Complexity**: Managing the percentage of traffic going to different versions and monitoring the new version can be complex.
-- **Testing**: It may take longer to fully test the new version, as traffic is gradually rolled out instead of switching all at once.
-
-#### Example of Canary Deployment in Kubernetes:
-- **Deployment with Canary Strategy**:
-```yaml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: myapp-canary
-spec:
-  replicas: 6  # Total number of replicas for the canary deployment
-  strategy:
-    type: RollingUpdate
-    rollingUpdate:
-      maxSurge: 1  # Max new pods to create
-      maxUnavailable: 1  # Max old pods to be unavailable during update
-  template:
-    spec:
-      containers:
-      - name: myapp-container
-        image: myapp:v2  # Canary version
-```
-
-- **Service Routing Traffic**:
-To route traffic to both the old and new versions, Kubernetes **Services** can be configured with label selectors and traffic splitting.
-
-For example, you could update the label selector to direct a small percentage of traffic to the new version (v2) while keeping the majority on the old version (v1).
 
 ### Key Differences Between Blue-Green and Canary Deployments
 
