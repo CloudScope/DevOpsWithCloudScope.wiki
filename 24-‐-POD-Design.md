@@ -229,7 +229,11 @@ spec:
         description: "This pod runs the frontend of the application."
         author: "dev-team"
     ```
+---
 
+![WhatsApp Image 2024-11-29 at 10 55 09 PM](https://github.com/user-attachments/assets/298a90fd-8a1b-44cb-be38-a3cbeb27b3a9)
+
+---
 ### Summary
 - **Labels** are used for organizing, grouping, and selecting resources, making them fundamental for managing Kubernetes resources in an efficient and scalable way.
 - **Selectors** allow you to query and filter resources based on label values.
