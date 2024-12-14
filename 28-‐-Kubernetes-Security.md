@@ -70,7 +70,11 @@ Check the details of the generated certificate to confirm:
 ```bash
 openssl x509 -in dev-user.crt -text -noout
 ```
+if we are using kubectl to signing CSR, below command to get crt.
 
+```bash
+kubectl get csr dev-user-csr -o jsonpath=’{.status.certificate}’ | base64 -–decode > dev-user.crt
+```
 ---
 
 ### 5. **Use the Certificate in Kubernetes**
