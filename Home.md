@@ -1,1 +1,3 @@
-Welcome to the DevOpsWithScaler wiki!
+This wiki is your comprehensive guide to all things DevOps! Here, you’ll find resources, best practices, and tools to streamline development and operations, fostering seamless collaboration across teams. Whether you're exploring CI/CD pipelines, containerization with Docker, infrastructure as code, or monitoring with tools like Prometheus, this wiki is designed to help you at every step. Learn how to automate workflows, enhance scalability, and achieve rapid delivery cycles with reliable systems. From beginners to experts, this repository empowers you to embrace the DevOps culture and practices to achieve operational excellence. Start exploring and revolutionize your development journey!
+
+1. [Introduction To Operating System](https://github.com/CloudScope/DevOpsWithScaler/wiki/1-%E2%80%90-Introduction-To-Operating-System)
