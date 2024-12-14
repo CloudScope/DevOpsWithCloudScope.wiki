@@ -261,4 +261,34 @@ If issues persist:
   c_rehash /path/to/ca-directory
   ```
 
-By ensuring the server delivers the correct chain and `curl` has access to the full certificate chain, the issue should be resolved.
+If your `ca.pem` (the certificate file for the root CA) isn't working as expected on Windows, there are several potential causes and steps you can take to troubleshoot the issue. Here's a breakdown of things you can try to resolve the problem:
+
+### 1. **Verify the CA Certificate is Correct**
+   - Ensure that the `ca.pem` file is a valid PEM-encoded certificate (you should see something like `-----BEGIN CERTIFICATE-----` at the beginning and `-----END CERTIFICATE-----` at the end).
+   - If you're unsure whether the certificate is correct, you can check it using OpenSSL on a Linux or macOS machine:
+     ```bash
+     openssl x509 -in ca.pem -text -noout
+     ```
+   - If the certificate displays correctly, then it is valid.
+
+### 2. **Install the Root CA in Windows**
+
+   For the certificate to work, you must ensure that it is properly added to the Windows trusted root certification authorities store. Here's how to do it:
+
+   1. **Open the Microsoft Management Console (MMC):**
+      - Press `Windows + R`, then type `mmc` and press Enter.
+   
+   2. **Add the Certificates Snap-In:**
+      - In the MMC window, click on `File` in the menu and then select `Add/Remove Snap-in`.
+      - Select `Certificates` from the list and click `Add`.
+      - Choose `Computer account` and then `Local computer`. Click `Finish`, then `OK`.
+   
+   3. **Import the CA Certificate:**
+      - In the MMC window, expand `Certificates (Local Computer)`, then right-click on `Trusted Root Certification Authorities`.
+      - Select `All Tasks` > `Import`.
+      - Follow the import wizard to locate and select your `ca.pem` file and install it.
+
+   4. **Verify the Installation:**
+      - Once installed, the certificate should be visible under `Trusted Root Certification Authorities > Certificates`. 
+      - If the CA is not listed here, double-check the file format and ensure that it was imported correctly.
+
