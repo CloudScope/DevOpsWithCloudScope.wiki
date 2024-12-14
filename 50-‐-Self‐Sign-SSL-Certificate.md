@@ -172,3 +172,93 @@ To avoid browser warnings, add the `my-ca.crt` to your trusted certificate store
 - **`my-server.key`**: Server private key.
 - **`my-server.csr`**: Server certificate signing request.
 - **`my-server.crt`**: Server SSL certificate signed by the CA.
+---
+
+***Important***
+The issue occurs because the application or `curl` expects the full certificate chain to validate the server's SSL certificate. Here’s how to diagnose and resolve the issue:
+
+---
+
+### **1. Understand the Issue**
+- **Why the Server Certificate Works:**  
+  Passing the server certificate (`--cacert my-server.crt`) works because the certificate directly matches the server’s identity, bypassing intermediate validation.
+
+- **Why the Root Certificate Fails:**  
+  The root certificate alone cannot validate the server certificate unless the full chain (intermediate + root) is presented by the server or passed to `curl`.
+
+---
+
+### **2. Verify the Server's Certificate Chain**
+Check what the server is presenting:
+```bash
+openssl s_client -connect <server>:443 -showcerts
+```
+
+- Look for the certificates displayed. Ideally, the server should present:
+  1. The server certificate.
+  2. The intermediate certificate(s).
+  3. Optionally, the root certificate.
+
+If the intermediate certificate is missing, the validation will fail unless explicitly provided by the client.
+
+---
+
+### **3. Resolve the Issue**
+
+#### **Option 1: Provide the Full Chain**
+- Combine the **intermediate** and **root** certificates into a single file:
+  ```bash
+  cat intermediateCA.crt rootCA.crt > chain.crt
+  ```
+- Use this file as the `--cacert`:
+  ```bash
+  curl --cacert chain.crt https://<server>
+  ```
+
+#### **Option 2: Fix the Server Configuration**
+Ensure the server is configured to serve the full certificate chain, including the intermediate certificates. For example:
+- **Nginx Configuration:**
+  ```nginx
+  ssl_certificate /path/to/fullchain.crt;  # Includes server + intermediate(s)
+  ssl_certificate_key /path/to/my-server.key;
+  ```
+  The `fullchain.crt` should contain:
+  ```bash
+  cat my-server.crt intermediateCA.crt > fullchain.crt
+  ```
+
+- **Apache Configuration:**
+  ```apache
+  SSLCertificateFile /path/to/my-server.crt
+  SSLCertificateChainFile /path/to/intermediateCA.crt
+  SSLCertificateKeyFile /path/to/my-server.key
+  ```
+
+---
+
+### **4. Test Again**
+After updating the certificates or server configuration, verify with `curl`:
+```bash
+curl --cacert rootCA.crt https://<server>
+```
+
+If the server is configured correctly, the root certificate should work without needing the intermediate certificates explicitly on the client side.
+
+---
+
+### **5. Troubleshooting**
+
+If issues persist:
+- **Debug Certificate Validation**:
+  Use `curl -v` for verbose output:
+  ```bash
+  curl --cacert rootCA.crt -v https://<server>
+  ```
+
+- **Check the CA Path**:
+  If using `--capath`, ensure the directory contains all necessary CA certificates, and they are hashed using:
+  ```bash
+  c_rehash /path/to/ca-directory
+  ```
+
+By ensuring the server delivers the correct chain and `curl` has access to the full certificate chain, the issue should be resolved.
