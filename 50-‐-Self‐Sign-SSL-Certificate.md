@@ -30,6 +30,25 @@ openssl req -x509 -new -nodes -key my-ca.key -sha256 -days 3650 -out my-ca.crt -
 
 Ex: openssl req -new -x509 -key yobytech-infra.com.ca.key -out yobytech-infra.com.ca.crt -days 3650 -subj "/C=IN/ST=ODISHA/O=YOBYTECH/OU=IT/CN=yobytech-infra.com/emailAddress=contact@yobytech.com"
 ```
+If we didn't pass -sub in above command and used below command, then we need to pass sub manually like below.
+
+```bash
+$ openssl req -new -x509 -key yobytech-infra.com.ca.key -out yobytech-infra.com.ca.crt -days 3650
+You are about to be asked to enter information that will be incorporated
+into your certificate request.
+What you are about to enter is what is called a Distinguished Name or a DN.
+There are quite a few fields but you can leave some blank
+For some fields there will be a default value,
+If you enter '.', the field will be left blank.
+-----
+Country Name (2 letter code) [AU]:IN
+State or Province Name (full name) [Some-State]:ODISHA
+Locality Name (eg, city) []:BBSR
+Organization Name (eg, company) [Internet Widgits Pty Ltd]:YOBYTECH
+Organizational Unit Name (eg, section) []:IT
+Common Name (e.g. server FQDN or YOUR name) []:yobytech-infra.com
+Email Address []:contact@yobytech.com
+```
 
 - The `my-ca.crt` is your self-signed root certificate, valid for 10 years (`-days 3650`).
 
