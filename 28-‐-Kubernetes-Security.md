@@ -90,4 +90,5 @@ kubectl config use-context dev-context
 
 Replace `<CLUSTER_NAME>` with your cluster's name as specified in your kubeconfig.
 
+Ref: https://www.youtube.com/watch?v=84j25sAUohA
 ---
