@@ -129,14 +129,24 @@ app = Flask(__name__)
 @app.route('/mutate', methods=['POST'])
 def mutate():
     admission_review = request.get_json()
-
-    # Get the deployment object from the admission review request
     deployment = admission_review['request']['object']
     
-    # Add a label to the deployment
-    labels = deployment.setdefault('metadata', {}).setdefault('labels', {})
-    labels['env'] = 'production'
-
+    # Check for the "labels" annotation in the Deployment
+    annotations = deployment.get('metadata', {}).get('annotations', {})
+    
+    # If the "add-labels" annotation exists, use it to add labels
+    label_str = annotations.get('add-labels', '')
+    
+    # If the annotation exists and is not empty, add it as labels
+    if label_str:
+        labels = deployment.setdefault('metadata', {}).setdefault('labels', {})
+        
+        # Parse the "add-labels" annotation as a comma-separated string (e.g., "env:production,team:dev")
+        label_pairs = label_str.split(',')
+        for label in label_pairs:
+            key, value = label.split(':')
+            labels[key] = value
+    
     # Prepare the response
     admission_response = {
         "response": {
@@ -146,7 +156,7 @@ def mutate():
             "patch": json.dumps([{
                 "op": "add",
                 "path": "/metadata/labels",
-                "value": {"env": "production"}
+                "value": labels
             }]).encode('utf-8').decode('utf-8')
         }
     }
@@ -155,6 +165,7 @@ def mutate():
 
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=443)
+
 ```
 
 ### 2. **Dockerize the Webhook**
@@ -329,6 +340,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: nginx-deployment
+  annotations:
+    add-labels: "env:production,team:dev"
 spec:
   replicas: 1
   selector:
@@ -342,6 +355,7 @@ spec:
       containers:
       - name: nginx
         image: nginx:latest
+
 ```
 
 Create the Deployment:
