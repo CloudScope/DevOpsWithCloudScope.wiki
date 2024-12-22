@@ -28,3 +28,4 @@ This wiki is your comprehensive guide to all things DevOps! Here, you’ll find 
 26. [Kubernetes Service](https://github.com/CloudScope/DevOpsWithScaler/wiki/26-%E2%80%90-Kubernetes-Service)
 27. [Kubernetes Jobs & CronJobs](https://github.com/CloudScope/DevOpsWithScaler/wiki/27-%E2%80%90-Kubernetes-Jobs-&-CronJobs)
 28. [Kubernetes Security](https://github.com/CloudScope/DevOpsWithScaler/wiki/28-%E2%80%90-Kubernetes-Security)
+29. [Kubernetes-Admission-Controllers](https://github.com/CloudScope/DevOpsWithScaler/wiki/29-%E2%80%90-Kubernetes-Admission-Controllers)
