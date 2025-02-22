@@ -1,4 +1,3 @@
-# ArgoCD Authentication with GitHub
 
 ## Overview
 ArgoCD supports Single Sign-On (SSO) authentication via OAuth providers, including GitHub. This allows users to log in using their GitHub accounts and leverage GitHub organizations/teams for role-based access control (RBAC) in ArgoCD.
