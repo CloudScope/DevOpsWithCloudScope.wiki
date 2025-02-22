@@ -3,54 +3,54 @@
 
 ---
 
-### **Key Features of ArgoCD**
+### **2. Key Features of ArgoCD**
 
-1. **GitOps Workflow**:
+a. **GitOps Workflow**:
    - ArgoCD treats Git as the single source of truth for Kubernetes manifests, Helm charts, or Kustomize configurations.
    - It continuously monitors Git repositories for changes and syncs them with the live state of your Kubernetes cluster.
 
-2. **Declarative Deployment**:
+b. **Declarative Deployment**:
    - Applications are managed declaratively, meaning their configuration is defined in YAML or Helm and stored in Git.
 
-3. **Multi-Cluster Management**:
+c. **Multi-Cluster Management**:
    - ArgoCD supports deploying and managing applications across multiple Kubernetes clusters from a single instance.
 
-4. **Automated Syncing**:
+d. **Automated Syncing**:
    - ArgoCD can automatically synchronize the live state of a cluster with the desired state from Git (auto-sync) or allow manual syncs.
 
-5. **Health and Drift Detection**:
+e. **Health and Drift Detection**:
    - ArgoCD monitors application health and detects "drift" (when the live state deviates from the desired state).
 
-6. **Application Rollbacks**:
+f. **Application Rollbacks**:
    - Provides the ability to easily roll back to previous versions of your applications using Git history.
 
-7. **Rich UI and CLI**:
+g. **Rich UI and CLI**:
    - ArgoCD offers a user-friendly web UI and a powerful CLI for managing and monitoring applications.
 
-8. **Integration with Tools**:
+h. **Integration with Tools**:
    - ArgoCD integrates with Helm, Kustomize, Jsonnet, and plain YAML.
    - Supports notifications via Slack, Microsoft Teams, and other tools.
 
 ---
 
-### **How ArgoCD Works**
+### **3. How ArgoCD Works**
 
-1. **Git Repository as Source of Truth**:
+a. **Git Repository as Source of Truth**:
    - Your application configurations (YAML, Helm charts, or Kustomize files) are stored in a Git repository.
 
-2. **Application Management**:
+b. **Application Management**:
    - You define an "application" in ArgoCD, which links the desired state (Git repository and branch) to the live state (Kubernetes namespace).
 
-3. **Reconciliation**:
+c. **Reconciliation**:
    - ArgoCD continuously reconciles the desired state with the live state of your Kubernetes cluster.
    - If drift is detected, ArgoCD can alert you or automatically apply the changes.
 
-4. **Deployment Strategies**:
+d. **Deployment Strategies**:
    - ArgoCD supports progressive delivery strategies like blue-green and canary deployments when integrated with other tools like Argo Rollouts.
 
 ---
 
-### **Why Use ArgoCD?**
+### **4. Why Use ArgoCD?**
 
 - **Declarative Deployment**: Enables GitOps workflows, improving visibility and version control for Kubernetes applications.
 - **Automation**: Reduces manual intervention for deploying applications and synchronizing configurations.
@@ -60,28 +60,28 @@
 
 ---
 
-### **ArgoCD Architecture**
+### **5. ArgoCD Architecture**
 
-1. **API Server**:
+a. **API Server**:
    - Provides REST API and GraphQL endpoints.
    - Serves the Web UI.
 
-2. **Application Controller**:
+b. **Application Controller**:
    - Watches Git repositories and Kubernetes clusters.
    - Ensures applications are reconciled to their desired state.
 
-3. **Repo Server**:
+c. **Repo Server**:
    - Clones Git repositories and retrieves manifests for the Application Controller.
 
-4. **Redis**:
+d. **Redis**:
    - Used for caching purposes to improve performance.
 
-5. **Dex (Optional)**:
+e. **Dex (Optional)**:
    - An identity provider for single sign-on (SSO) with external authentication services (e.g., LDAP, GitHub, SAML).
 
 ---
 
-### **When to Use ArgoCD**
+### **6. When to Use ArgoCD**
 
 ArgoCD is ideal if:
 - You are managing Kubernetes applications and want to adopt GitOps principles.
@@ -91,7 +91,7 @@ ArgoCD is ideal if:
 
 ---
 
-### **2. Key Components of ArgoCD**
+### **7. Key Components of ArgoCD**
 ArgoCD consists of the following core components:
 
 #### a. **Application Controller**
@@ -154,23 +154,23 @@ ArgoCD consists of the following core components:
 
 ---
 
-### **3. Workflow of ArgoCD**
-1. **GitOps Sync**:
+### **8. Workflow of ArgoCD**
+a. **GitOps Sync**:
    - Monitors the Git repository for changes.
    - Fetches Kubernetes manifests or Helm charts.
    - Syncs the live cluster state with the desired state.
 
-2. **Health Monitoring**:
+b. **Health Monitoring**:
    - Periodically checks the health of applications.
    - Supports custom health checks via Lua scripts.
 
-3. **Self-Healing**:
+c. **Self-Healing**:
    - Detects drift between the desired and live states.
    - Auto-sync can be configured to apply fixes automatically.
 
 ---
 
-### **4. Common Configuration Files**
+### **9. Common Configuration Files**
 - **`argocd-cm` (ConfigMap)**:
   - Stores core ArgoCD configurations like repositories, RBAC policies, and application settings.
 
@@ -182,7 +182,7 @@ ArgoCD consists of the following core components:
 
 ---
 
-### **5. Key Features for DevOps**
+### **10. Key Features for DevOps**
 - **GitOps Workflow**:
   - Allows a single source of truth (Git) for cluster configurations.
   - Promotes version control, review processes, and traceability.
@@ -202,7 +202,7 @@ ArgoCD consists of the following core components:
 
 ---
 
-### **6. Tips for Managing ArgoCD**
+### **11. Tips for Managing ArgoCD**
 - **Security**:
   - Secure access to ArgoCD using RBAC.
   - Use secrets to manage sensitive data and credentials.
@@ -221,7 +221,7 @@ ArgoCD consists of the following core components:
 
 ---
 
-### **7. Common Issues and Solutions**
+### **12. Common Issues and Solutions**
 | **Issue**                                   | **Solution**                                                                                     |
 |---------------------------------------------|-------------------------------------------------------------------------------------------------|
 | Sync stuck at `OutOfSync`                   | Check Git credentials, permissions, and repository URL.                                         |
@@ -232,7 +232,7 @@ ArgoCD consists of the following core components:
 
 ---
 
-### **8. Useful Commands**
+### **13. Useful Commands**
 - **List Applications**:
   ```bash
   argocd app list
